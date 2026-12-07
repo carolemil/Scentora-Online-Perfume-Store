@@ -1,0 +1,45 @@
+
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Home Route
+app.get("/", (req, res) => {
+    res.send("Welcome to Scentora Backend!");
+});
+
+// Products API (temporary test data)
+app.get("/api/products", (req, res) => {
+    const products = [
+        {
+            id: 1,
+            name: "Rose Elegance",
+            brand: "Scentora",
+            price: 1500,
+            category: "women"
+        },
+        {
+            id: 2,
+            name: "Midnight Oud",
+            brand: "Scentora",
+            price: 2000,
+            category: "men"
+        },
+        {
+            id: 3,
+            name: "Vanilla Dreams",
+            brand: "Scentora",
+            price: 1750,
+            category: "unisex"
+        }
+    ];
+
+    res.json(products);
+});
+
+module.exports = app;
