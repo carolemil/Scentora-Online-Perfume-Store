@@ -1,13 +1,19 @@
+
 {
-  "name": "backend",
+  "name": "scentora-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend API for Scentora Online Perfume Store",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "scentora",
+    "perfume-store",
+    "backend"
+  ],
+  "author": "Scentora Team",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
