@@ -2,6 +2,9 @@
 const express = require("express");
 const cors = require("cors");
 
+const notFoundMiddleware = require("./middleware/notFoundMiddleware");
+const errorMiddleware = require("./middleware/errorMiddleware");
+
 const app = express();
 
 // Middleware
@@ -41,5 +44,11 @@ app.get("/api/products", (req, res) => {
 
     res.json(products);
 });
+
+// 404 Middleware
+app.use(notFoundMiddleware);
+
+// Error Handling Middleware
+app.use(errorMiddleware);
 
 module.exports = app;
