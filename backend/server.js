@@ -1,14 +1,17 @@
 
-const express = require("express");
+require("dotenv").config();
 
-const app = express();
+const app = require("./app");
+const connectDB = require("./config/db");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
-    res.send("Welcome to Scentora Backend!");
-});
+const startServer = async () => {
+    await connectDB();
 
-app.listen(PORT, () => {
-    console.log(`Scentora server is running on port ${PORT}`);
-});
+    app.listen(PORT, () => {
+        console.log(`Scentora server is running on port ${PORT}`);
+    });
+};
+
+startServer();
