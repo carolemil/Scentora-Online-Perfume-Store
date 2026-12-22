@@ -4,8 +4,6 @@ let activePromoCode = '';
 
 // Check localStorage first, fall back to static products.js
 function getCatalog() {
-  const saved = JSON.parse(localStorage.getItem('scentora_products'));
-  if (saved && saved.length > 0) return saved;
   return typeof products !== 'undefined' ? products : [];
 }
 
@@ -182,7 +180,7 @@ function checkAndShowPromoPopup() {
   };
 }
 
-// Move focus to next input on Enter instead of submitting early
+// Enter is done
 const checkoutInputs = Array.from(document.querySelectorAll('#checkout-form input'));
 checkoutInputs.forEach((input, idx) => {
   input.addEventListener('keydown', (e) => {

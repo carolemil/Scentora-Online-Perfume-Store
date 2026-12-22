@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${Number(value || 0).toLocaleString("en-EG")} EGP`;
     }
 
-    // Prevents XSS when rendering user-submitted strings into innerHTML
+
     function escapeHTML(value) {
         const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
         return String(value).replace(/[&<>"']/g, (char) => map[char]);
