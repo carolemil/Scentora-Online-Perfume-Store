@@ -4,7 +4,7 @@
 **Project:** Scentora - Online Perfume Store  
 **Course:** SWE230  
 **Document:** Shared Backend API Contract  
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** December 2026  
 **Backend:** Node.js, Express.js, MongoDB, Mongoose
 
@@ -19,6 +19,7 @@ Scentora is an online perfume store that allows customers to:
 - Add products to their shopping cart.
 - Update cart quantities.
 - Place orders.
+- Apply promo codes.
 - Choose Cash on Delivery (COD).
 - View their order history.
 - Update their profiles.
@@ -27,6 +28,7 @@ Administrators can:
 - Manage products.
 - View all orders.
 - Update order statuses.
+- Manage promo codes.
 - View dashboard statistics.
 
 The backend provides RESTful APIs to connect the frontend with MongoDB.
@@ -109,16 +111,21 @@ Responsible for:
 - View order details.
 - Admin order management.
 - Update order statuses.
+- Offer model (promo codes).
+- Promo code management.
 - Dashboard statistics.
 
 Files:
 - models/Cart.js
 - models/Order.js
+- models/Offer.js
 - controllers/cartController.js
 - controllers/orderController.js
+- controllers/offerController.js
 - controllers/adminController.js
 - routes/cartRoutes.js
 - routes/orderRoutes.js
+- routes/offerRoutes.js
 - routes/adminRoutes.js
 
 # 4. DATABASE DESIGN
@@ -238,7 +245,11 @@ Fields:
 | items.name | String | Product name snapshot |
 | items.price | Number | Price at purchase |
 | items.quantity | Number | Purchased quantity |
-| totalPrice | Number | Calculated by backend |
+| subtotal | Number | Sum of price x quantity, calculated by backend |
+| promoCode | String | Optional, code used at checkout |
+| discountAmount | Number | Calculated by backend, 0 if no promo code |
+| deliveryFee | Number | 75 EGP, added by backend |
+| totalPrice | Number | subtotal - discountAmount + deliveryFee, calculated by backend |
 | paymentMethod | String | COD |
 | paymentStatus | String | pending or paid |
 | status | String | Order status |
@@ -264,8 +275,28 @@ Payment method:
 Important:
 - Save product name and price at the time of purchase.
 - Do not calculate order totals on the frontend.
+- Promo codes reduce the subtotal only. They never reduce the delivery fee.
 - COD orders start with paymentStatus = pending.
 - Order status starts with pending.
+
+## 4.5 Offer Model
+
+File: models/Offer.js
+
+Fields:
+
+| Field | Type | Rules |
+|---|---|---|
+| code | String | Required, unique, saved in uppercase |
+| discount | Number | Required, percentage from 1 to 90 |
+| desc | String | Optional |
+| active | Boolean | Default true |
+| createdAt | Date | Automatic |
+| updatedAt | Date | Automatic |
+
+Important:
+- Only admins can add, edit, or delete offers.
+- Only active offers can be used at checkout.
 
 # 5. API RESPONSE STANDARD
 
@@ -582,12 +613,15 @@ Request:
 
 {
   "deliveryAddress": "Customer Address",
-  "contactPhone": "01000000000"
+  "contactPhone": "01000000000",
+  "promoCode": "SCENT15"
 }
+
+promoCode is optional.
 
 Payment method is always COD.
 
-The frontend must not send a trusted totalPrice.
+The frontend must not send a trusted totalPrice, discount, or delivery fee.
 
 Checkout process:
 
@@ -596,15 +630,17 @@ Checkout process:
 3. Check cart is not empty.
 4. Verify every product exists.
 5. Check available stock.
-6. Calculate total using database prices.
-7. Create order.
-8. Save product name and price snapshots.
-9. Set paymentMethod to COD.
-10. Set paymentStatus to pending.
-11. Set status to pending.
-12. Update product stock.
-13. Clear the cart.
-14. Return created order.
+6. Calculate subtotal using database prices.
+7. If a promo code was sent, check that it exists and is active, then calculate the discount from the subtotal only.
+8. Add the delivery fee and calculate totalPrice.
+9. Create order.
+10. Save product name and price snapshots.
+11. Set paymentMethod to COD.
+12. Set paymentStatus to pending.
+13. Set status to pending.
+14. Update product stock.
+15. Clear the cart.
+16. Return created order.
 
 Use MongoDB transactions where supported so order creation, stock updates, and cart clearing succeed or fail together.
 
@@ -625,6 +661,14 @@ Access: Order owner or admin.
 Customers can only view their own orders.
 
 Admins can view any order.
+
+## 10.4 Get Active Offers
+
+GET /api/offers
+
+Access: Public
+
+Returns active promo codes, used by the cart page.
 
 # 11. ADMIN API - SHAHD
 
@@ -673,6 +717,25 @@ Suggested statistics:
 - Pending orders.
 - Delivered orders.
 
+## 11.4 Manage Offers
+
+GET /api/admin/offers
+
+POST /api/admin/offers
+
+PUT /api/admin/offers/:id
+
+DELETE /api/admin/offers/:id
+
+Request for POST and PUT:
+
+{
+  "code": "SCENT15",
+  "discount": 15,
+  "desc": "Welcome 15% Off",
+  "active": true
+}
+
 # 12. CHECKOUT AND PAYMENT RULES
 
 Scentora supports Cash on Delivery only.
@@ -684,6 +747,8 @@ Rules:
 - Customer pays when the order is delivered.
 - Admin updates payment status after confirming collection.
 - Backend calculates all totals.
+- Delivery fee is 75 EGP per order.
+- Promo code discounts apply to products only, never to the delivery fee.
 - Backend checks product stock.
 - Backend saves order snapshots.
 - Cart is cleared only after successful checkout.
@@ -784,6 +849,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/offers", offerRoutes);
 app.use("/api/admin", adminRoutes);
 
 Carol coordinates final route registration.
@@ -864,6 +930,9 @@ For each teammate, replace carol with their own branch name.
 - Reject empty cart.
 - Reject insufficient stock.
 - Calculate correct total.
+- Apply a valid promo code to the subtotal only.
+- Reject an invalid or inactive promo code.
+- Add the delivery fee.
 - Save COD payment method.
 - Save product price snapshots.
 - Save delivery details.
@@ -873,6 +942,7 @@ For each teammate, replace carol with their own branch name.
 ## Admin
 - View all orders.
 - Update order status.
+- Add, edit, and delete promo codes.
 - View dashboard statistics.
 - Reject customer access.
 
