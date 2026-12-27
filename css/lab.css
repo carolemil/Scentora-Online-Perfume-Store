@@ -1,0 +1,523 @@
+/* =========================================
+   SCENTORA PERFUME LAB
+   Used only by lab.html
+   Colours come from home.css
+========================================= */
+
+.lab-bag-link {
+    color: var(--home-muted);
+    font-size: 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.lab-bag-link:hover {
+    color: var(--home-gold);
+}
+
+/* BANNER */
+
+.lab-banner {
+    padding: 60px 8% 50px;
+    text-align: center;
+    background: var(--home-light);
+    border-bottom: 1px solid var(--home-border);
+}
+
+.lab-eyebrow {
+    margin-bottom: 12px;
+    color: var(--home-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.lab-banner h1 {
+    color: var(--home-dark);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.lab-banner h1 span {
+    color: var(--home-gold);
+    font-style: italic;
+}
+
+.lab-banner p:last-child {
+    margin-top: 14px;
+    font-size: 15px;
+}
+
+/* LAYOUT */
+
+.lab-container {
+    width: min(1180px, 90%);
+    margin: 50px auto 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    gap: 45px;
+    align-items: start;
+}
+
+/* NOTE PICKERS */
+
+.lab-layer {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--home-border);
+}
+
+.lab-layer-head h2 {
+    color: var(--home-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.lab-layer-head p {
+    margin: 2px 0 18px;
+    font-size: 14px;
+}
+
+.lab-notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.lab-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 14px;
+    border: 1px solid var(--home-border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--home-brown);
+    text-align: left;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lab-note:hover {
+    border-color: var(--home-sand);
+}
+
+.lab-note[aria-pressed="true"] {
+    border-color: var(--home-brown);
+    background: var(--home-light);
+    box-shadow: inset 0 0 0 1px var(--home-brown);
+}
+
+.lab-dot {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(48, 34, 25, 0.15);
+}
+
+.lab-note-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.lab-note-family {
+    display: block;
+    color: #75675B;
+    font-size: 12px;
+}
+
+.lab-tools {
+    display: flex;
+    gap: 26px;
+}
+
+.lab-text-button {
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--home-gold);
+    background: none;
+    color: var(--home-brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lab-text-button:hover {
+    color: #8A6539;
+}
+
+/* RESULT PANEL */
+
+.lab-result {
+    position: sticky;
+    top: 24px;
+    padding: 26px;
+    border: 1px solid var(--home-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.lab-bottle svg {
+    display: block;
+    width: 170px;
+    height: 220px;
+    margin: 0 auto 20px;
+}
+
+.lab-bottle stop {
+    transition: stop-color 0.6s ease;
+}
+
+.lab-harmony-row,
+.lab-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.lab-harmony-row strong,
+.lab-price-row strong {
+    color: var(--home-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.lab-meter {
+    height: 6px;
+    margin: 8px 0 10px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--home-beige);
+}
+
+.lab-meter div {
+    width: 0;
+    height: 100%;
+    border-radius: 6px;
+    background: var(--home-gold);
+    transition: width 0.5s ease;
+}
+
+.lab-harmony > p {
+    font-size: 14px;
+}
+
+.lab-tip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--home-light);
+    font-size: 13px;
+}
+
+.lab-tip[hidden] {
+    display: none;
+}
+
+.lab-tip button {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--home-brown);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--home-brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lab-tip button:hover {
+    background: var(--home-brown);
+    color: #FFFFFF;
+}
+
+.lab-label {
+    display: block;
+    margin: 22px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#blendName {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--home-sand);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--home-dark);
+    font-size: 16px;
+}
+
+.lab-sizes {
+    margin-top: 22px;
+    border: 0;
+}
+
+.lab-sizes .lab-label {
+    margin-top: 0;
+}
+
+.lab-size-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.lab-size {
+    min-height: 44px;
+    border: 1px solid var(--home-sand);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--home-brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lab-size[aria-pressed="true"] {
+    border-color: var(--home-brown);
+    background: var(--home-brown);
+    color: #FFFFFF;
+}
+
+.lab-price-row {
+    margin: 24px 0 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--home-border);
+}
+
+.lab-add-button {
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid var(--home-brown);
+    border-radius: 50px;
+    background: var(--home-brown);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.lab-add-button:hover:not(:disabled) {
+    background: var(--home-dark);
+}
+
+.lab-add-button:disabled {
+    border-color: var(--home-beige);
+    background: var(--home-beige);
+    color: #75675B;
+    cursor: not-allowed;
+}
+
+.lab-save-button {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 6px;
+    border: 0;
+    background: none;
+    color: var(--home-brown);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lab-save-button:hover:not(:disabled) {
+    color: #8A6539;
+}
+
+.lab-save-button:disabled {
+    color: #75675B;
+    text-decoration: none;
+    cursor: not-allowed;
+}
+
+/* SAVED BLENDS */
+
+.lab-saved {
+    width: min(1180px, 90%);
+    margin: 0 auto 90px;
+    padding-top: 36px;
+    border-top: 1px solid var(--home-border);
+}
+
+.lab-saved h2 {
+    color: var(--home-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.lab-saved > p {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.lab-saved > p a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.lab-saved-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.lab-saved-card {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid var(--home-border);
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.lab-saved-card h3 {
+    color: var(--home-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lab-saved-card p {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.lab-saved-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.lab-saved-actions button {
+    min-height: 36px;
+    border: 0;
+    background: none;
+    color: var(--home-brown);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lab-saved-actions button:hover {
+    color: #8A6539;
+}
+
+.lab-added {
+    min-height: 24px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.lab-added a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.lab-note:focus-visible,
+.lab-size:focus-visible,
+.lab-container button:focus-visible,
+#blendName:focus-visible {
+    outline: 2px solid var(--home-gold);
+    outline-offset: 2px;
+}
+
+/* Short laptop screens: keep the Add to Bag button in view */
+@media (min-width: 901px) and (max-height: 860px) {
+    .lab-result {
+        top: 12px;
+        padding: 18px 24px;
+    }
+
+    .lab-bottle svg {
+        width: 105px;
+        height: 136px;
+        margin-bottom: 10px;
+    }
+
+    .lab-label {
+        margin-top: 14px;
+    }
+
+    .lab-sizes {
+        margin-top: 14px;
+    }
+
+    .lab-price-row {
+        margin: 14px 0 12px;
+        padding-top: 12px;
+    }
+
+    .lab-added {
+        margin-top: 8px;
+    }
+}
+
+/* SMALLER SCREENS */
+
+/* Keep the menu above the banner instead of on top of it */
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        position: static;
+        order: 3;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 18px;
+        padding: 6px 0 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .lab-container {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 35px;
+        gap: 35px;
+    }
+
+    .lab-result {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .lab-notes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-note {
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .lab-banner {
+        padding: 42px 6% 36px;
+    }
+}

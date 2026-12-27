@@ -4,7 +4,7 @@
 **Project:** Scentora - Online Perfume Store  
 **Course:** SWE230  
 **Document:** Shared Backend API Contract  
-**Version:** 1.1  
+**Version:** 1.2  
 **Date:** December 2026  
 **Backend:** Node.js, Express.js, MongoDB, Mongoose
 
@@ -19,6 +19,7 @@ Scentora is an online perfume store that allows customers to:
 - Add products to their shopping cart.
 - Update cart quantities.
 - Place orders.
+- Mix their own perfume in the Perfume Lab and save it.
 - Apply promo codes.
 - Choose Cash on Delivery (COD).
 - View their order history.
@@ -113,19 +114,24 @@ Responsible for:
 - Update order statuses.
 - Offer model (promo codes).
 - Promo code management.
+- Perfume Lab and saved blends.
 - Dashboard statistics.
 
 Files:
 - models/Cart.js
 - models/Order.js
 - models/Offer.js
+- models/Blend.js
 - controllers/cartController.js
 - controllers/orderController.js
 - controllers/offerController.js
+- controllers/blendController.js
 - controllers/adminController.js
 - routes/cartRoutes.js
 - routes/orderRoutes.js
 - routes/offerRoutes.js
+- routes/blendRoutes.js
+- utils/perfumeLab.js
 - routes/adminRoutes.js
 
 # 4. DATABASE DESIGN
@@ -297,6 +303,29 @@ Fields:
 Important:
 - Only admins can add, edit, or delete offers.
 - Only active offers can be used at checkout.
+
+## 4.6 Blend Model
+
+File: models/Blend.js
+
+A perfume a customer mixed in the Perfume Lab.
+
+Fields:
+
+| Field | Type | Rules |
+|---|---|---|
+| user | ObjectId | Reference to User |
+| name | String | Required, up to 22 characters |
+| top | Array of String | 1 or 2 note names |
+| heart | Array of String | 1 or 2 note names |
+| base | Array of String | 1 or 2 note names |
+| size | Number | 30, 50, or 100 (ml) |
+| createdAt | Date | Automatic |
+| updatedAt | Date | Automatic |
+
+Important:
+- Price and harmony score are not saved. The backend calculates them each time.
+- Notes, prices, and score rules are in utils/perfumeLab.js and must match js/lab.js.
 
 # 5. API RESPONSE STANDARD
 
@@ -670,6 +699,35 @@ Access: Public
 
 Returns active promo codes, used by the cart page.
 
+## 10.5 Saved Blends
+
+All blend endpoints require authentication. Customers can only access their own blends.
+
+GET /api/blends
+
+Returns the customer's saved blends with price and harmony score.
+
+POST /api/blends
+
+Request:
+
+{
+  "name": "Desert Rain",
+  "top": ["Mint"],
+  "heart": ["Lavender"],
+  "base": ["Oud"],
+  "size": 50
+}
+
+Rules:
+- 1 or 2 notes per layer.
+- Up to 20 saved blends per customer.
+- Price, harmony score, and owner sent by the frontend are ignored.
+
+DELETE /api/blends/:id
+
+Deletes one of the customer's blends.
+
 # 11. ADMIN API - SHAHD
 
 Base path: /api/admin
@@ -855,6 +913,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/offers", offerRoutes);
+app.use("/api/blends", blendRoutes);
 app.use("/api/admin", adminRoutes);
 
 Carol coordinates final route registration.
@@ -943,6 +1002,11 @@ For each teammate, replace carol with their own branch name.
 - Save delivery details.
 - Clear cart after successful checkout.
 - Prevent customers from accessing other customers' orders.
+
+## Perfume Lab
+- Save, list, and delete a blend.
+- Reject unknown notes and sizes.
+- Prevent customers from seeing or deleting other customers' blends.
 
 ## Admin
 - View all orders.
