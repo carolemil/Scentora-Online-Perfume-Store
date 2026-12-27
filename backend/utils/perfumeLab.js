@@ -72,6 +72,25 @@ const findRecipeProblem = (blend) => {
     return null;
 };
 
+// Checks a whole blend: its name and its recipe
+const findBlendProblem = (blend) => {
+    // Letters, numbers, spaces and hyphens only, up to 22 characters
+    if (typeof blend.name !== "string" || !/^[\p{L}\p{M}\p{N} -]{1,22}$/u.test(blend.name.trim())) {
+        return "Name must be 1 to 22 letters, numbers, spaces or hyphens";
+    }
+    return findRecipeProblem(blend);
+};
+
+// Keeps only the details we expect, with the notes in alphabetical order,
+// so the same mix always looks the same. Use it after findBlendProblem.
+const cleanBlend = ({ name, top, heart, base, size }) => ({
+    name: name.trim(),
+    top: [...top].sort(),
+    heart: [...heart].sort(),
+    base: [...base].sort(),
+    size
+});
+
 // Steps between two families, going the short way round the wheel
 const stepsApart = (familyA, familyB) => {
     const gap = Math.abs(WHEEL.indexOf(familyA) - WHEEL.indexOf(familyB));
@@ -107,4 +126,4 @@ const getPrice = (blend) => {
     return Math.round((size.basePrice + notesPrice * size.scale) / 50) * 50;
 };
 
-module.exports = { findRecipeProblem, getHarmony, getPrice };
+module.exports = { findRecipeProblem, findBlendProblem, cleanBlend, getHarmony, getPrice };
