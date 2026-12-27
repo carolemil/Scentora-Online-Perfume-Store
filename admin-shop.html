@@ -4,367 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Catalog | Scentora</title>
+    <title>Fragrances | Scentora Admin</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/shop.css">
-    <style>
-        .admin-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            background-color: #302219;
-            color: #FAF7F0;
-            border: 1.5px solid #AD8754;
-            font-family: "DM Sans", sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 4px 11px;
-            border-radius: 50px;
-            margin-left: 6px;
-            box-shadow: 0 4px 12px rgba(48, 34, 25, 0.22);
-        }
-
-        .secondary-nav-btn {
-            min-height: 40px;
-            padding: 0 16px;
-            border: 1px solid var(--dark-beige);
-            border-radius: var(--radius-pill);
-            background-color: var(--white);
-            color: var(--brown);
-            font-size: 13px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .secondary-nav-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        .delete-card-btn {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 2;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            background-color: rgba(255, 253, 249, 0.95);
-            color: var(--danger);
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .delete-card-btn:hover {
-            background-color: var(--danger);
-            color: var(--white);
-            transform: scale(1.08);
-        }
-
-        .edit-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background-color: rgba(40, 28, 20, 0.55);
-            z-index: 1200;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .edit-modal-overlay.show {
-            display: flex;
-        }
-
-        .edit-modal {
-            background-color: var(--light-cream);
-            width: 100%;
-            max-width: 460px;
-            border-radius: var(--radius-md);
-            padding: 30px;
-            border: 1px solid var(--border);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
-        }
-
-        .edit-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .edit-modal-header h2 {
-            margin: 0;
-            font-family: "Playfair Display", serif;
-            font-size: 24px;
-            color: var(--brown);
-        }
-
-        .edit-modal form {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .edit-modal label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--medium-brown);
-            margin-bottom: 4px;
-        }
-
-        .edit-modal input,
-        .edit-modal select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--dark-beige);
-            border-radius: 10px;
-            background-color: var(--white);
-            color: var(--brown);
-            font-size: 14px;
-            outline: none;
-        }
-
-        .edit-modal input[type="file"] {
-            padding: 9px 10px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .edit-modal input:focus,
-        .edit-modal select:focus {
-            border-color: var(--gold);
-        }
-
-        .modal-grid-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .modal-btn-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .modal-btn-row button {
-            flex: 1;
-            padding: 13px;
-            border-radius: var(--radius-pill);
-            border: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-cancel {
-            background-color: var(--beige);
-            color: var(--brown);
-        }
-
-        .btn-cancel:hover {
-            background-color: var(--dark-beige);
-        }
-
-        .btn-save {
-            background-color: var(--brown);
-            color: var(--white);
-        }
-
-        .btn-save:hover {
-            background-color: var(--gold);
-        }
-    </style>
+    <link rel="stylesheet" href="css/admin-panel.css">
 </head>
 
 <body>
 
-    <!-- Redirect if not authenticated as admin -->
+    <!-- Redirect to login if admin session isn't active -->
     <script>
         if (sessionStorage.getItem("scentoraAdminLoggedIn") !== "true") {
             window.location.href = "admin-login.html";
         }
     </script>
 
-    <header class="navbar">
-        <a href="admin-shop.html" class="brand">
-            <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M67 23C57 12 38 15 32 28C26 41 39 48 52 50C67 52 76 62 68 76C60 90 39 88 30 76"/>
-                    <g transform="translate(39 20)">
-                        <ellipse cy="-8" rx="4.5" ry="7"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(72)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(144)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(216)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(288)"/>
-                        <circle r="2.3" fill="#AD8754" stroke="none"/>
-                    </g>
-                    <g transform="translate(69 77)">
-                        <ellipse cy="-7" rx="4" ry="6"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(72)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(144)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(216)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(288)"/>
-                        <circle r="2" fill="#AD8754" stroke="none"/>
-                    </g>
-                </g>
-            </svg>
-            <span class="brand-name">scentora<span>.</span></span>
-            <span class="admin-badge-pill">ADMIN</span>
+    <!-- SIDE MENU (the same on every admin page) -->
+    <header class="side">
+        <a href="admin.html" class="side-brand">
+            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M67 23C57 12 38 15 32 28C26 41 39 48 52 50C67 52 76 62 68 76C60 90 39 88 30 76"/>
+          <g transform="translate(39 20)">
+            <ellipse cy="-8" rx="4.5" ry="7"/>
+            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(72)"/>
+            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(144)"/>
+            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(216)"/>
+            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(288)"/>
+            <circle r="2.3" fill="#AD8754" stroke="none"/>
+          </g>
+          <g transform="translate(69 77)">
+            <ellipse cy="-7" rx="4" ry="6"/>
+            <ellipse cy="-7" rx="4" ry="6" transform="rotate(72)"/>
+            <ellipse cy="-7" rx="4" ry="6" transform="rotate(144)"/>
+            <ellipse cy="-7" rx="4" ry="6" transform="rotate(216)"/>
+            <ellipse cy="-7" rx="4" ry="6" transform="rotate(288)"/>
+            <circle r="2" fill="#AD8754" stroke="none"/>
+          </g>
+        </g>
+      </svg>
+            scentora
         </a>
 
-        <nav class="nav-links" aria-label="Main Navigation">
-            <a href="admin.html">Dashboard</a>
-            <a href="admin-shop.html" class="active">Shop</a>
-            <a href="#products" class="nav-cat-btn" data-nav-category="Women">Women</a>
-            <a href="#products" class="nav-cat-btn" data-nav-category="Men">Men</a>
-            <a href="#products" class="nav-cat-btn" data-nav-category="Unisex">Unisex</a>
-            <a href="shops.html" target="_blank">Preview Shop</a>
+        <nav class="side-menu" aria-label="Admin">
+            <a href="admin.html" class="side-link">Dashboard</a>
+            <a href="admin-orders.html" class="side-link">Orders <span class="side-count" id="pendingBadge" hidden></span></a>
+            <a href="admin-shop.html" class="side-link" aria-current="page">Fragrances</a>
+            <a href="admin-offers.html" class="side-link">Promo codes</a>
         </nav>
 
-        <div class="nav-actions">
-            <button type="button" class="secondary-nav-btn" id="resetDefaultBtn">Reset Default</button>
-            <button type="button" class="cart-button" id="addFragranceBtn">+ Add Fragrance</button>
+        <div class="side-bottom">
+            <a href="shops.html" class="side-link" target="_blank">View shop</a>
+            <button type="button" id="logoutButton">Log out</button>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-label">
-                    <span class="label-line"></span>
-                    THE ART OF FRAGRANCE
-                </div>
-                <h1>Discover your <span>signature scent.</span></h1>
-                <p class="hero-description">
-                    Explore fragrances that capture your personality, tell your story, and leave a lasting impression.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#products" class="primary-button">
-                        Explore Collection <span aria-hidden="true">↗</span>
-                    </a>
-                </div>
+    <main class="work" id="products">
+        <div class="work-head">
+            <div>
+                <h1>Fragrances</h1>
+                <p class="soft" id="productCount" aria-live="polite"></p>
             </div>
-        </section>
-
-        <section class="products-section section-padding" id="products">
-            <div class="section-heading">
-                <p id="productCount" aria-live="polite">Discover our collection.</p>
+            <div class="head-actions">
+                <button type="button" class="btn" id="resetDefaultBtn">Undo all changes</button>
+                <button type="button" class="btn btn-main" id="addFragranceBtn">Add fragrance</button>
             </div>
+        </div>
 
-            <div class="shop-toolbar">
-                <div class="search-container">
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Search by perfume, brand, or category..."
-                        aria-label="Search fragrances"
-                    >
-                    <button type="button" id="clearSearch" hidden>Clear</button>
-                </div>
-
-                <div class="filters">
-                    <div class="categories" role="group" aria-label="Filter by category">
-                        <button type="button" class="category-btn active" data-category="All" aria-pressed="true">All Perfumes</button>
-                        <button type="button" class="category-btn" data-category="Women" aria-pressed="false">Women</button>
-                        <button type="button" class="category-btn" data-category="Men" aria-pressed="false">Men</button>
-                        <button type="button" class="category-btn" data-category="Unisex" aria-pressed="false">Unisex</button>
-                        <button type="button" class="category-btn" data-category="Offers" aria-pressed="false">Special Offers</button>
-                    </div>
-
-                    <div class="sort-controls">
-                        <select id="sortSelect" aria-label="Sort products">
-                            <option value="default">Sort by: Featured</option>
-                            <option value="low-high">Price: Low to High</option>
-                            <option value="high-low">Price: High to Low</option>
-                            <option value="name">Name: A to Z</option>
-                        </select>
-                        <button type="button" id="resetFilters">Reset</button>
-                    </div>
-                </div>
+        <div class="tools">
+            <div class="tabs" role="group" aria-label="Filter by category">
+                <button type="button" class="tab category-btn" data-category="All" aria-pressed="true">All</button>
+                <button type="button" class="tab category-btn" data-category="Women" aria-pressed="false">Women</button>
+                <button type="button" class="tab category-btn" data-category="Men" aria-pressed="false">Men</button>
+                <button type="button" class="tab category-btn" data-category="Unisex" aria-pressed="false">Unisex</button>
+                <button type="button" class="tab category-btn" data-category="Offers" aria-pressed="false">On sale</button>
             </div>
+            <input type="search" class="field" id="searchInput" placeholder="Search fragrances" aria-label="Search fragrances">
+            <select class="field" id="sortSelect" aria-label="Sort fragrances" style="max-width: 190px; margin-left: 0;">
+                <option value="default">Featured first</option>
+                <option value="low-high">Price: low to high</option>
+                <option value="high-low">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
 
-            <!-- Populated dynamically by admin-shop.js -->
-            <div class="products-grid" id="productsGrid"></div>
+        <!-- Filled in by admin-shop.js -->
+        <div class="sheet" id="productsGrid"></div>
 
-            <div class="no-products" id="noProducts" hidden>
-                <h3>No fragrances found</h3>
-                <p>Try adjusting your search or resetting the active filters.</p>
-            </div>
-        </section>
+        <div class="sheet empty" id="noProducts" hidden>
+            <h3>No matching fragrances</h3>
+            <p class="soft">Try another category or clear the search.</p>
+            <button type="button" class="btn" id="resetFilters">Clear filters</button>
+        </div>
     </main>
 
-    <!-- Shared modal for adding and editing fragrances (hidden #editProductId tracks edit mode) -->
+    <!-- One pop-up form for adding and editing (editProductId is empty when adding) -->
     <div class="edit-modal-overlay" id="editModalOverlay">
-        <div class="edit-modal">
-            <div class="edit-modal-header">
-                <h2 id="modalHeading">Edit Fragrance</h2>
-                <button type="button" class="close-btn" id="closeEditModal" aria-label="Close modal">&times;</button>
-            </div>
-
-            <form id="adminShopForm">
+        <div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+            <form class="form" id="adminShopForm">
+                <h2 id="modalHeading">Edit fragrance</h2>
                 <input type="hidden" id="editProductId">
 
-                <div>
-                    <label for="editName">Perfume Name</label>
-                    <input type="text" id="editName" placeholder="e.g. Prada Milano" required>
-                </div>
+                <label for="editName">Name</label>
+                <input type="text" class="field" id="editName" placeholder="Prada Milano" required>
 
-                <div class="modal-grid-row">
+                <div class="pair">
+                    <div>
+                        <label for="editPrice">Price (EGP)</label>
+                        <input type="number" class="field" id="editPrice" min="1" required>
+                    </div>
+                    <div>
+                        <label for="editOldPrice">Old price (optional)</label>
+                        <input type="number" class="field" id="editOldPrice" min="0" placeholder="0">
+                    </div>
                     <div>
                         <label for="editCategory">Category</label>
-                        <select id="editCategory" required>
+                        <select class="field" id="editCategory" required>
                             <option value="Women">Women</option>
                             <option value="Men">Men</option>
                             <option value="Unisex">Unisex</option>
                         </select>
                     </div>
-
                     <div>
-                        <label for="editPrice">Price (EGP)</label>
-                        <input type="number" id="editPrice" min="1" required>
-                    </div>
-                </div>
-
-                <div class="modal-grid-row">
-                    <div>
-                        <label for="editOldPrice">Old Price (Optional)</label>
-                        <input type="number" id="editOldPrice" min="0" placeholder="0">
-                    </div>
-
-                    <div>
-                        <label for="editImageFile">Upload Image</label>
+                        <label for="editImageFile">Photo</label>
                         <input type="file" id="editImageFile" accept="image/*">
                     </div>
                 </div>
 
-                <div id="imagePreviewWrap" style="display: none; text-align: center;">
-                    <img id="editImagePreview" src="" alt="Preview" style="width: 84px; height: 105px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border);">
+                <div id="imagePreviewWrap" style="display: none;">
+                    <img id="editImagePreview" class="photo-preview" src="" alt="Photo preview">
                 </div>
 
-                <div class="modal-btn-row">
-                    <button type="button" class="btn-cancel" id="cancelEditModal">Cancel</button>
-                    <button type="submit" class="btn-save">Save &amp; Sync to Shop</button>
+                <div class="form-buttons">
+                    <button type="button" class="btn" id="cancelEditModal">Cancel</button>
+                    <button type="submit" class="btn btn-main">Save</button>
                 </div>
             </form>
         </div>
@@ -372,54 +148,9 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <section class="offer-banner">
-        <p class="eyebrow">A LITTLE SOMETHING SPECIAL</p>
-        <h2>Special Offers</h2>
-        <p id="shopOfferBannerText">Enjoy up to 25% OFF on selected fragrances!</p>
-    </section>
-
-    <footer class="footer">
-        <a href="admin-shop.html" class="brand footer-brand">
-            <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M67 23C57 12 38 15 32 28C26 41 39 48 52 50C67 52 76 62 68 76C60 90 39 88 30 76"/>
-                    <g transform="translate(39 20)">
-                        <ellipse cy="-8" rx="4.5" ry="7"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(72)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(144)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(216)"/>
-                        <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(288)"/>
-                        <circle r="2.3" fill="#AD8754" stroke="none"/>
-                    </g>
-                    <g transform="translate(69 77)">
-                        <ellipse cy="-7" rx="4" ry="6"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(72)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(144)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(216)"/>
-                        <ellipse cy="-7" rx="4" ry="6" transform="rotate(288)"/>
-                        <circle r="2" fill="#AD8754" stroke="none"/>
-                    </g>
-                </g>
-            </svg>
-            <span class="brand-name">scentora<span>.</span></span>
-        </a>
-
-        <p class="footer-tagline">Find the scent that tells your story.</p>
-
-        <div class="footer-links">
-            <a href="admin.html">Dashboard</a>
-            <a href="admin-shop.html">Shop</a>
-            <a href="shops.html" target="_blank">User Shop</a>
-        </div>
-
-        <p class="copyright">© <span id="year"></span> Scentora. All rights reserved.</p>
-    </footer>
-
     <script src="js/products.js"></script>
+    <script src="js/admin-data.js"></script>
     <script src="js/admin-shop.js"></script>
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
 </body>
 
 </html>

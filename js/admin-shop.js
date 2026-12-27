@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Stores admin changes separately so base products.js stays untouched
-    const OVERRIDES_KEY = "scentora_admin_overrides";
+    // Admin changes are stored separately (OVERRIDES_KEY, in admin-data.js)
+    // so base products.js stays untouched
     const FALLBACK_IMAGE = "https://placehold.co/600x750/f0e5d8/6b5140?text=SCENTORA";
 
     const CATEGORY_MAP = {
@@ -214,45 +214,32 @@ document.addEventListener("DOMContentLoaded", () => {
         const isEmpty = items.length === 0;
 
         el.productsGrid.innerHTML = items.map((product) => {
-            const badge = product.isOffer
-                ? `<span class="product-badge">${product.discount ? `${product.discount}% OFF` : "Special Offer"}</span>`
-                : "";
-
-            const oldPrice = product.oldPrice
-                ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>`
+            const oldPrice = product.oldPrice ? `<s>${formatPrice(product.oldPrice)}</s>` : "";
+            const sale = product.isOffer
+                ? `<span class="item-sale">${product.discount ? `${product.discount}% off` : "On sale"}</span>`
                 : "";
 
             return `
-                <article class="product-card">
-                    <div class="product-image-wrap">
-                        ${badge}
-                        <button type="button" class="delete-card-btn" data-delete-id="${escapeHTML(product.id)}" title="Delete Fragrance" aria-label="Delete ${escapeHTML(product.name)}">✕</button>
-                        <img
-                            class="product-image"
-                            src="${escapeHTML(product.image || FALLBACK_IMAGE)}"
-                            alt="${escapeHTML(product.name)}"
-                            loading="lazy"
-                            onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-                        >
-                    </div>
-                    <div class="product-info">
-                        <p class="product-brand">${escapeHTML(product.brand)}</p>
-                        <h3 class="product-name">${escapeHTML(product.name)}</h3>
-                        <p class="product-category">${escapeHTML(product.category)}</p>
-                        <div class="product-price-row">
-                            <span class="product-price">${formatPrice(product.price)}</span>
-                            ${oldPrice}
-                        </div>
-                        <button type="button" class="add-to-cart-btn" data-edit-id="${escapeHTML(product.id)}">
-                            Click to Edit Fragrance
-                        </button>
+                <article class="item-row">
+                    <img
+                        src="${escapeHTML(product.image || FALLBACK_IMAGE)}"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                    >
+                    <h3 class="item-name cut">${escapeHTML(product.name)}</h3>
+                    <span class="soft">${escapeHTML(product.category)}</span>
+                    <span class="item-price">${formatPrice(product.price)}${oldPrice}${sale}</span>
+                    <div class="row-actions">
+                        <button type="button" class="btn" data-edit-id="${escapeHTML(product.id)}" aria-label="Edit ${escapeHTML(product.name)}">Edit</button>
+                        <button type="button" class="btn btn-danger" data-delete-id="${escapeHTML(product.id)}" aria-label="Delete ${escapeHTML(product.name)}">Delete</button>
                     </div>
                 </article>
             `;
         }).join("");
 
         if (el.productCount) {
-            el.productCount.textContent = `Showing ${items.length} ${items.length === 1 ? "fragrance" : "fragrances"}`;
+            el.productCount.textContent = `${items.length} ${items.length === 1 ? "fragrance" : "fragrances"}`;
         }
         if (el.noProducts) el.noProducts.hidden = !isEmpty;
         el.productsGrid.hidden = isEmpty;
@@ -275,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (el.editImageFile) el.editImageFile.value = "";
 
         if (product) {
-            heading.textContent = "Edit Fragrance";
+            heading.textContent = "Edit fragrance";
             idField.value = product.id;
             document.getElementById("editName").value = product.name;
             document.getElementById("editCategory").value = normalizeCategory(product.category);
@@ -288,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 el.imagePreviewWrap.style.display = "block";
             }
         } else {
-            heading.textContent = "Add New Fragrance";
+            heading.textContent = "Add fragrance";
             idField.value = "";
             uploadedImageData = "";
             el.adminShopForm.reset();
@@ -299,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         el.editModalOverlay.classList.add("show");
+        document.getElementById("editName").focus();
     }
 
     function closeEditModal() {
@@ -396,12 +384,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target === el.editModalOverlay) closeEditModal();
     });
 
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeEditModal();
+    });
+
     document.getElementById("resetDefaultBtn")?.addEventListener("click", () => {
-        if (!confirm("Reset all admin edits back to products.js?")) return;
+        if (!confirm("Undo all your changes and go back to the original fragrances?")) return;
         localStorage.removeItem(OVERRIDES_KEY);
         productList = getLiveCatalog();
         renderProducts();
-        showToast("Catalog reset to products.js");
+        showToast("All changes undone");
     });
 
     el.adminShopForm?.addEventListener("submit", (e) => {
@@ -439,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     image
                 };
             }
-            showToast(`${name} updated & synced to shop`);
+            showToast(`${name} saved`);
         } else {
             overrides.added.push({
                 id: String(Date.now()),
@@ -451,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 discount,
                 image
             });
-            showToast(`${name} added & synced to shop`);
+            showToast(`${name} added to the shop`);
         }
 
         saveOverrides(overrides);
@@ -462,4 +454,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateCategoryUI();
     renderProducts();
-});
+});
