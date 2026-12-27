@@ -1,107 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Scentora</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Scentora Admin</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/admin.css">
-  <style>
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      width: 43px;
-      height: 43px;
-      color: #854B2C;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .brand:hover .brand-logo {
-      transform: rotate(-12deg);
-    }
-
-    .brand-name {
-      color: #49352A;
-      font-family: "Playfair Display", serif;
-      font-size: 27px;
-      font-weight: 600;
-      letter-spacing: -1.3px;
-      line-height: 1;
-    }
-
-    .brand-name > span {
-      color: #AD8754;
-    }
-
-    .admin-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      background-color: #302219;
-      color: #FAF7F0;
-      border: 1.5px solid #AD8754;
-      font-family: "DM Sans", sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 50px;
-      margin-left: 6px;
-      box-shadow: 0 4px 12px rgba(48, 34, 25, 0.22);
-    }
-
-    .stats-bar {
-      margin-bottom: 80px;
-    }
-
-    .stat-box-link {
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      position: relative;
-    }
-
-    .stat-box-link:hover {
-      transform: translateY(-4px);
-      border-color: #AD8754;
-      box-shadow: 0 10px 24px rgba(73, 55, 44, 0.1);
-    }
-
-    .stat-hint {
-      display: block;
-      font-size: 11px;
-      color: #AD8754;
-      margin-top: 6px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-    }
-  </style>
+    <link rel="stylesheet" href="css/admin-panel.css">
 </head>
+
 <body>
 
-  <!-- Redirect to login if admin session isn't active -->
-  <script>
-    const isAdminLoggedIn = sessionStorage.getItem("scentoraAdminLoggedIn") === "true";
-    if (!isAdminLoggedIn) {
-      window.location.href = "admin-login.html";
-    }
-  </script>
+    <!-- Redirect to login if admin session isn't active -->
+    <script>
+        if (sessionStorage.getItem("scentoraAdminLoggedIn") !== "true") {
+            window.location.href = "admin-login.html";
+        }
+    </script>
 
-  <header class="navbar">
-    <a href="admin.html" class="brand">
-      <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- SIDE MENU (the same on every admin page) -->
+    <header class="side">
+        <a href="admin.html" class="side-brand">
+            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M67 23C57 12 38 15 32 28C26 41 39 48 52 50C67 52 76 62 68 76C60 90 39 88 30 76"/>
           <g transform="translate(39 20)">
@@ -122,90 +46,69 @@
           </g>
         </g>
       </svg>
-      <span class="brand-name">scentora<span>.</span></span>
-      <span class="admin-badge-pill">ADMIN</span>
-    </a>
+            scentora
+        </a>
 
-    <div class="nav-actions" id="admin-nav-actions">
-      <a href="shops.html" class="secondary-button">View Storefront</a>
-      <button type="button" id="admin-auth-btn" class="nav-button">Log Out</button>
-    </div>
-  </header>
+        <nav class="side-menu" aria-label="Admin">
+            <a href="admin.html" class="side-link" aria-current="page">Dashboard</a>
+            <a href="admin-orders.html" class="side-link">Orders <span class="side-count" id="pendingBadge" hidden></span></a>
+            <a href="admin-shop.html" class="side-link">Fragrances</a>
+            <a href="admin-offers.html" class="side-link">Promo codes</a>
+        </nav>
 
-  <section class="page-banner">
-    <p class="eyebrow">STORE MANAGEMENT</p>
-    <h1>Atelier <span>Admin</span></h1>
-    <p class="banner-sub">Select a section below to manage Scentora's fragrance collection, seasonal offers, or customer orders.</p>
-  </section>
+        <div class="side-bottom">
+            <a href="shops.html" class="side-link" target="_blank">View shop</a>
+            <button type="button" id="logoutButton">Log out</button>
+        </div>
+    </header>
 
-  <!-- Stat counts are populated dynamically from localStorage via admin.js -->
-  <section class="stats-bar">
-    <a href="admin-shop.html#products" class="stat-box stat-box-link" title="Open Admin Shop Editor">
-      <span class="stat-number" id="total-products-count">0</span>
-      <span class="stat-label">FRAGRANCES</span>
-      <span class="stat-hint">Edit in Admin Shop →</span>
-    </a>
+    <main class="work">
+        <div class="work-head">
+            <h1>Dashboard</h1>
+        </div>
 
-    <a href="admin-offers.html" class="stat-box stat-box-link" title="View & Manage Active Promo Codes">
-      <span class="stat-number" id="active-offers-count">0</span>
-      <span class="stat-label">ACTIVE OFFERS</span>
-      <span class="stat-hint">Manage Promo Codes →</span>
-    </a>
+        <!-- The path every order follows -->
+        <nav class="stages" aria-label="Orders by stage">
+            <a href="admin-orders.html?status=pending" class="stage is-pending">
+                <strong id="pendingCount">0</strong>
+                <span>Pending</span>
+            </a>
+            <a href="admin-orders.html?status=processing" class="stage is-processing">
+                <strong id="processingCount">0</strong>
+                <span>Processing</span>
+            </a>
+            <a href="admin-orders.html?status=shipped" class="stage is-shipped">
+                <strong id="shippedCount">0</strong>
+                <span>Shipped</span>
+            </a>
+            <a href="admin-orders.html?status=delivered" class="stage is-delivered">
+                <strong id="deliveredCount">0</strong>
+                <span>Delivered</span>
+            </a>
+        </nav>
 
-    <a href="admin-orders.html" class="stat-box stat-box-link" title="View & Manage Active Orders">
-      <span class="stat-number" id="active-orders-count">0</span>
-      <span class="stat-label">ACTIVE ORDERS</span>
-      <span class="stat-hint">Manage Orders →</span>
-    </a>
-  </section>
+        <div class="dash">
+            <section>
+                <h2>New orders to prepare</h2>
+                <div class="sheet" id="todoList"></div>
+                <a href="admin-orders.html?status=pending" class="btn" id="todoMore" style="margin-top: 12px;" hidden></a>
+            </section>
 
-  <footer class="footer">
-    <a href="admin.html" class="brand footer-brand">
-      <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M67 23C57 12 38 15 32 28C26 41 39 48 52 50C67 52 76 62 68 76C60 90 39 88 30 76"/>
-          <g transform="translate(39 20)">
-            <ellipse cy="-8" rx="4.5" ry="7"/>
-            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(72)"/>
-            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(144)"/>
-            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(216)"/>
-            <ellipse cy="-8" rx="4.5" ry="7" transform="rotate(288)"/>
-            <circle r="2.3" fill="#AD8754" stroke="none"/>
-          </g>
-          <g transform="translate(69 77)">
-            <ellipse cy="-7" rx="4" ry="6"/>
-            <ellipse cy="-7" rx="4" ry="6" transform="rotate(72)"/>
-            <ellipse cy="-7" rx="4" ry="6" transform="rotate(144)"/>
-            <ellipse cy="-7" rx="4" ry="6" transform="rotate(216)"/>
-            <ellipse cy="-7" rx="4" ry="6" transform="rotate(288)"/>
-            <circle r="2" fill="#AD8754" stroke="none"/>
-          </g>
-        </g>
-      </svg>
-      <span class="brand-name">scentora<span>.</span></span>
-    </a>
-    <p>Store Administration Portal</p>
-    <p class="copyright" style="margin-top: 20px;">© 2026 Scentora. All rights reserved.</p>
-  </footer>
+            <section>
+                <h2>Your shop</h2>
+                <dl class="sheet facts">
+                    <div><dt>Money collected</dt><dd id="revenue">0 EGP</dd></div>
+                    <div><dt>All orders</dt><dd id="orderCount">0</dd></div>
+                    <div><dt>Fragrances</dt><dd id="fragranceCount">0</dd></div>
+                    <div><dt>Active promo codes</dt><dd id="offerCount">0</dd></div>
+                </dl>
+            </section>
+        </div>
+    </main>
 
-  <!-- Clear session flag on logout -->
-  <script>
-    const authBtn = document.getElementById("admin-auth-btn");
-    if (sessionStorage.getItem("scentoraAdminLoggedIn") === "true") {
-      authBtn.textContent = "Log Out";
-      authBtn.onclick = function () {
-        sessionStorage.removeItem("scentoraAdminLoggedIn");
-        window.location.href = "admin-login.html";
-      };
-    } else {
-      authBtn.textContent = "Log In";
-      authBtn.onclick = function () {
-        window.location.href = "admin-login.html";
-      };
-    }
-  </script>
-
-  <script src="js/products.js"></script>
-  <script src="js/admin.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/admin-data.js"></script>
+    <script src="js/admin.js"></script>
 </body>
+
 </html>

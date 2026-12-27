@@ -9,7 +9,7 @@ function getCatalog() {
 
 function getAvailableOffers() {
   const saved = JSON.parse(localStorage.getItem('scentora_offers'));
-  if (Array.isArray(saved) && saved.length > 0) {
+  if (Array.isArray(saved)) {
     return saved.filter(o => o && o.code && o.active !== false);
   }
   return [
@@ -292,6 +292,46 @@ function renderRecommendations() {
   });
 }
 
+// Adds the order to the list on the admin orders page.
+// It has the same shape as an order from the backend.
+function saveOrderForAdmin(summary, phone) {
+  const items = cart.map(item => ({
+    name: item.name,
+    price: Number(item.price) || 0,
+    quantity: item.qty || item.quantity || 1,
+    blend: item.blend
+  }));
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const discountAmount = Math.round(subtotal * (activeDiscount / 100));
+  const deliveryFee = 75;
+
+  const order = {
+    _id: String(Date.now()),
+    orderNumber: summary.orderNumber,
+    user: { name: summary.name, email: summary.email },
+    items,
+    subtotal,
+    promoCode: activePromoCode || null,
+    discountAmount,
+    deliveryFee,
+    totalPrice: subtotal - discountAmount + deliveryFee,
+    paymentMethod: 'COD',
+    paymentStatus: 'pending',
+    status: 'pending',
+    deliveryAddress: summary.address,
+    contactPhone: phone,
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('scentoraOrders'));
+    const orders = Array.isArray(saved) ? saved : [];
+    localStorage.setItem('scentoraOrders', JSON.stringify([order, ...orders]));
+  } catch (err) {
+    console.warn('Scentora: the order could not be added to the admin list.', err);
+  }
+}
+
 document.getElementById('checkout-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const errorEl = document.getElementById('error-msg');
@@ -349,6 +389,7 @@ document.getElementById('checkout-form').addEventListener('submit', (e) => {
     total: document.getElementById('total').innerText
   };
   localStorage.setItem('scentora_last_order', JSON.stringify(orderSummary));
+  saveOrderForAdmin(orderSummary, phone);
 
   cart = [];
   localStorage.setItem('scentoraCart', JSON.stringify(cart));
@@ -358,4 +399,4 @@ document.getElementById('checkout-form').addEventListener('submit', (e) => {
 syncAuthUI();
 renderCart();
 renderRecommendations();
-checkAndShowPromoPopup();
+checkAndShowPromoPopup();
