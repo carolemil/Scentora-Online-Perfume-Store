@@ -4,7 +4,8 @@ const Order = require("../models/Order");
 const Offer = require("../models/Offer");
 const Product = require("../models/Product");
 
-const DELIVERY_FEE = 75; // EGP, the same for every order
+const { DELIVERY_FEE } = require("../utils/storeSettings");
+const { findBlendProblem, getPrice } = require("../utils/perfumeLab");
 
 // Sends an error in the format from the API contract
 const sendError = (res, statusCode, message) => {
@@ -31,11 +32,23 @@ const placeOrder = async (userId, details, session) => {
         throw checkoutError(400, "Your cart is empty");
     }
 
-    // 2. Check every product, and add up the price
+    // 2. Check every product and blend, and add up the price
     let subtotal = 0;
     const orderItems = [];
 
-    for (const { product, quantity } of cart.items) {
+    for (const { product, blend, quantity } of cart.items) {
+        // Perfume Lab blends are made to order, so they have no stock
+        if (blend) {
+            if (findBlendProblem(blend)) {
+                throw checkoutError(400, `${blend.name} uses a note that is no longer available. Please review your cart.`);
+            }
+
+            const price = getPrice(blend);
+            subtotal += price * quantity;
+            orderItems.push({ blend, name: blend.name, price, quantity });
+            continue;
+        }
+
         if (!product) {
             throw checkoutError(400, "A product in your cart is no longer available. Please review your cart.");
         }
@@ -86,6 +99,8 @@ const placeOrder = async (userId, details, session) => {
 
     // 5. Reduce the stock, but only if there is still enough
     for (const item of orderItems) {
+        if (item.blend) continue;
+
         const result = await Product.updateOne(
             { _id: item.product, stock: { $gte: item.quantity } },
             { $inc: { stock: -item.quantity } },

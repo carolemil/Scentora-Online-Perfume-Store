@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
+const blendRecipeSchema = require("./blendRecipeSchema");
 
-// One product in the order.
+// One product (or Perfume Lab blend) in the order.
 // Name and price are copied here, so old orders stay the same
 // even if the product is changed or deleted later.
 const orderItemSchema = new mongoose.Schema(
@@ -8,8 +9,13 @@ const orderItemSchema = new mongoose.Schema(
         product: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Product",
-            required: true
+            // A product is needed unless this line is a custom blend
+            required: function () {
+                return !this.blend;
+            }
         },
+        // The full recipe, so the shop knows how to make it
+        blend: { type: blendRecipeSchema },
         name: { type: String, required: true },
         price: { type: Number, required: true, min: 0 },
         quantity: {

@@ -4,7 +4,7 @@
 **Project:** Scentora - Online Perfume Store  
 **Course:** SWE230  
 **Document:** Shared Backend API Contract  
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** December 2026  
 **Backend:** Node.js, Express.js, MongoDB, Mongoose
 
@@ -132,6 +132,10 @@ Files:
 - routes/offerRoutes.js
 - routes/blendRoutes.js
 - utils/perfumeLab.js
+- utils/storeSettings.js
+- utils/seedOffers.js
+- models/blendRecipeSchema.js
+- tests/shahd.test.js
 - routes/adminRoutes.js
 
 # 4. DATABASE DESIGN
@@ -209,7 +213,8 @@ Fields:
 |---|---|---|
 | user | ObjectId | Reference to User, unique |
 | items | Array | Product items |
-| items.product | ObjectId | Reference to Product |
+| items.product | ObjectId | Reference to Product, empty for a blend |
+| items.blend | Object | Perfume Lab recipe, empty for a product |
 | items.quantity | Number | Positive integer |
 | createdAt | Date | Automatic |
 | updatedAt | Date | Automatic |
@@ -232,7 +237,7 @@ Example:
 
 Rules:
 - Each customer has one cart.
-- Each item references a Product.
+- Each item is a Product or a Perfume Lab blend.
 - Adding an existing product increases its quantity.
 - Quantity must be a positive integer.
 - Cart belongs to the authenticated user.
@@ -247,7 +252,8 @@ Fields:
 |---|---|---|
 | user | ObjectId | Reference to User |
 | items | Array | Ordered products |
-| items.product | ObjectId | Reference to Product |
+| items.product | ObjectId | Reference to Product, empty for a blend |
+| items.blend | Object | Perfume Lab recipe, empty for a product |
 | items.name | String | Product name snapshot |
 | items.price | Number | Price at purchase |
 | items.quantity | Number | Purchased quantity |
@@ -580,9 +586,13 @@ All endpoints require customer authentication.
 
 GET /api/cart
 
-Returns the authenticated customer's cart.
+Returns the authenticated customer's cart:
+- items, each with id, quantity, and either product or blend
+- subtotal, deliveryFee, and totalPrice (before any promo code)
 
-## 9.2 Add Product
+The add, update, remove, and clear endpoints return the same data.
+
+## 9.2 Add Product or Blend
 
 POST /api/cart/add
 
@@ -599,9 +609,27 @@ Rules:
 - Check stock availability.
 - If product already exists, increase its quantity.
 
+To add a Perfume Lab blend, send blend instead of productId:
+
+{
+  "blend": {
+    "name": "Desert Rain",
+    "top": ["Mint"],
+    "heart": ["Lavender"],
+    "base": ["Oud"],
+    "size": 50
+  },
+  "quantity": 1
+}
+
+- Blends are made to order, so they have no stock. The limit is 10 of the same blend.
+- The backend calculates the blend's price.
+
 ## 9.3 Update Quantity
 
-PUT /api/cart/update/:productId
+PUT /api/cart/update/:id
+
+id is a product ID or a cart item ID. Blends only have a cart item ID.
 
 Request:
 
@@ -610,15 +638,17 @@ Request:
 }
 
 Rules:
-- Product must exist in cart.
+- Item must exist in cart.
 - Quantity must be positive.
 - Quantity cannot exceed available stock.
 
 ## 9.4 Remove Product
 
-DELETE /api/cart/remove/:productId
+DELETE /api/cart/remove/:id
 
-Removes one product from cart.
+id is a product ID or a cart item ID.
+
+Removes one item from cart.
 
 ## 9.5 Clear Cart
 
@@ -1033,4 +1063,4 @@ Any changes to this contract must be discussed and agreed upon by the team befor
 ---
 
 END OF SCENTORA SHARED BACKEND API CONTRACT
-    
+    

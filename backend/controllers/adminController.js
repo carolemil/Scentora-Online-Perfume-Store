@@ -68,6 +68,9 @@ const updateOrderStatus = async (req, res) => {
             // Cancelled: put the perfumes back in stock
             if (status === "cancelled") {
                 for (const item of order.items) {
+                    // Perfume Lab blends are made to order, so they have no stock
+                    if (item.blend) continue;
+
                     await Product.updateOne(
                         { _id: item.product },
                         { $inc: { stock: item.quantity } },

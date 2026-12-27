@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
+const blendRecipeSchema = require("./blendRecipeSchema");
 
-// A perfume a customer mixed in the Perfume Lab.
+// A perfume a customer mixed in the Perfume Lab and saved.
 // Only the recipe is saved. The price and harmony score are worked out
 // each time, so they are always up to date.
 const blendSchema = new mongoose.Schema(
@@ -9,14 +10,12 @@ const blendSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true
-        },
-        name: { type: String, required: true, trim: true, maxlength: 22 },
-        top: { type: [String], required: true },
-        heart: { type: [String], required: true },
-        base: { type: [String], required: true },
-        size: { type: Number, required: true }
+        }
     },
     { timestamps: true }
 );
+
+// Adds name, top, heart, base and size
+blendSchema.add(blendRecipeSchema.obj);
 
 module.exports = mongoose.model("Blend", blendSchema);

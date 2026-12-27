@@ -1,6 +1,12 @@
 const mongoose = require("mongoose");
 const Blend = require("../models/Blend");
-const { findRecipeProblem, getHarmony, getPrice } = require("../utils/perfumeLab");
+const {
+    findRecipeProblem,
+    findBlendProblem,
+    cleanBlend,
+    getHarmony,
+    getPrice
+} = require("../utils/perfumeLab");
 
 const MAX_BLENDS = 20;
 
@@ -40,15 +46,8 @@ const getMyBlends = async (req, res) => {
 
 // ---------- POST /api/blends ----------
 const saveBlend = async (req, res) => {
-    const { name, top, heart, base, size } = req.body || {};
-
-    // Letters, numbers, spaces and hyphens only, up to 22 characters
-    if (typeof name !== "string" || !/^[\p{L}\p{M}\p{N} -]{1,22}$/u.test(name.trim())) {
-        return sendError(res, 400, "Name must be 1 to 22 letters, numbers, spaces or hyphens");
-    }
-
-    const recipe = { top, heart, base, size };
-    const problem = findRecipeProblem(recipe);
+    const details = req.body || {};
+    const problem = findBlendProblem(details);
     if (problem) {
         return sendError(res, 400, problem);
     }
@@ -59,7 +58,7 @@ const saveBlend = async (req, res) => {
     }
 
     // The owner is always the logged-in customer, never what the website sends
-    const blend = await Blend.create({ user: req.user.id, name: name.trim(), ...recipe });
+    const blend = await Blend.create({ user: req.user.id, ...cleanBlend(details) });
 
     return res.status(201).json({
         success: true,
