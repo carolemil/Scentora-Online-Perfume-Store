@@ -703,7 +703,10 @@ Allowed statuses:
 
 Only admins can update order status.
 
-Payment status should be updated to paid only when COD payment has actually been collected.
+Status rules:
+- Setting an order to delivered also sets paymentStatus to paid, because COD is collected on delivery.
+- Setting an order to cancelled puts its items back in stock.
+- Delivered and cancelled orders are final and cannot be changed.
 
 ## 11.3 Dashboard Statistics
 
@@ -714,8 +717,10 @@ Suggested statistics:
 - Total customers.
 - Total orders.
 - Total revenue from completed/paid orders.
+- Active orders (pending, processing, or shipped).
 - Pending orders.
 - Delivered orders.
+- Active offers.
 
 ## 11.4 Manage Offers
 
@@ -745,7 +750,7 @@ Rules:
 - paymentMethod must be COD.
 - paymentStatus starts as pending.
 - Customer pays when the order is delivered.
-- Admin updates payment status after confirming collection.
+- paymentStatus becomes paid when an admin marks the order as delivered.
 - Backend calculates all totals.
 - Delivery fee is 75 EGP per order.
 - Promo code discounts apply to products only, never to the delivery fee.
