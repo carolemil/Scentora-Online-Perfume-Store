@@ -2,6 +2,8 @@
 const express = require("express");
 const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
+//mariam 
+const productRoutes = require("./routes/productRoutes");
 
 const notFoundMiddleware = require("./middleware/notFoundMiddleware");
 const errorMiddleware = require("./middleware/errorMiddleware");
@@ -19,7 +21,8 @@ app.get("/", (req, res) => {
 });
 
 // Products API (temporary test data)
-app.get("/api/products", (req, res) => {
+//mariam edit 
+/* app.get("/api/products", (req, res) => {
     const products = [
         {
             id: 1,
@@ -45,8 +48,10 @@ app.get("/api/products", (req, res) => {
     ];
 
     res.json(products);
-});
+}); */ 
 
+//mariam edit 
+app.use("/api/products", productRoutes);
 // 404 Middleware
 app.use(notFoundMiddleware);
 
