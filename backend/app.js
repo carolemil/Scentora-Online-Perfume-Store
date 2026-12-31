@@ -4,6 +4,8 @@ const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 //mariam 
 const productRoutes = require("./routes/productRoutes");
+const userRoutes = require("./routes/userRoutes");
+//mariam 
 
 const notFoundMiddleware = require("./middleware/notFoundMiddleware");
 const errorMiddleware = require("./middleware/errorMiddleware");
@@ -52,6 +54,7 @@ app.get("/", (req, res) => {
 
 //mariam edit 
 app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
 // 404 Middleware
 app.use(notFoundMiddleware);
 
